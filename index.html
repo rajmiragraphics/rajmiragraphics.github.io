@@ -308,6 +308,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
   .sl h3{font-size:2rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Only Social Media popup: show full image */
+.box.full .pic{min-height:min(75vh,540px);background:#F5F5F9}
+.box.full .pic .art img{object-fit:contain}
+
+@media (max-width:960px){
+  .box.full .pic{min-height:60vh}
+}
 </style>
 
 <div class="wash" aria-hidden="true"></div>
@@ -474,9 +481,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
         <span class="eyebrow">Meet the founder</span>
         <h2 id="founder-h">Hari Shingdiya</h2>
         <span class="f-role">Founder · Graphic Designer</span>
-        <p>Hari founded Raj Mira Graphic Studio to give businesses designs that look professional and get noticed. With 5 years of experience, he handles every project personally, from the first idea to the final file.</p>
+        <p>Hari founded Raj Mira Graphic Studio to give businesses designs that look professional and get noticed. With 5+ years of experience, he handles every project personally, from the first idea to the final file.</p>
         <div class="f-stats">
-          <div style="--c:#E6007E"><b>5 Years</b><span>Experience</span></div>
+          <div style="--c:#E6007E"><b>5+ Years</b><span>Experience</span></div>
           <div style="--c:#2EAEE2"><b>50+</b><span>Projects</span></div>
           <div style="--c:#F6CE0F"><b>30+</b><span>Happy clients</span></div>
         </div>
@@ -554,8 +561,8 @@ const projects = [
     title: "Social Media Design",
     cat: "Social media",
     word: "SOCIAL",
-        image: "images/social-1.jpg",
-    images: ["images/social-1.jpg", "images/social-2.jpg", "images/social-3.jpg", "images/social-4.jpg"],
+        image: "SOCIAL MEDIA 1.png",
+    images: ["SOCIAL MEDIA 1.png", "SOCIAL MEDIA 2.png", "SOCIAL MEDIA 3.png", "SOCIAL MEDIA 4.png"],
     color: "#1C93CB",
     year: "2026",
     client: "Social Media Projects",
@@ -566,8 +573,8 @@ const projects = [
     title: "Carousel Design",
     cat: "Carousel",
     word: "CAROUSEL",
-        image: "images/carousel-1.jpg",
-    images: ["images/carousel-1.jpg", "images/carousel-2.jpg", "images/carousel-3.jpg", "images/carousel-4.jpg"],
+        image: "carousal 1.png",
+    images: ["carousal 1.png", "carousal 2.png"],
     color: "#F6CE0F",
     light: true,
     year: "2026",
@@ -748,7 +755,8 @@ function showG(){
 }
 document.getElementById('m-pic').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gi=(gi+(+b.dataset.g)+gal.length)%gal.length;showG()}});
 function openP(i){const p=projects[i];lastFocus=document.activeElement;
-   gal=p.images||[p.image];gi=0;galTitle=p.title;showG();
+  document.querySelector('#modal .box').classList.toggle('full', p.cat==='Social media');
+  gal=p.images||[p.image];gi=0;galTitle=p.title;showG();
   document.getElementById('m-cat').textContent=p.cat;document.getElementById('m-title').textContent=p.title;
   document.getElementById('m-desc').textContent=p.desc;
   modal.hidden=false;document.getElementById('m-close').focus();}
